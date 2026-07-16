@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Culture Quiz</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f7f7f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    #app {
+        background: white;
+        width: 400px;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .progress-container {
+        width: 100%;
+        background-color: #e5e5e5;
+        border-radius: 10px;
+        height: 12px;
+        margin-bottom: 20px;
+    }
+    .progress-bar {
+        height: 100%;
+        background-color: #58cc02;
+        border-radius: 10px;
+        width: 0%;
+        transition: width 0.3s;
+    }
+    h2 {
+        color: #3c3c3c;
+        margin-bottom: 24px;
+    }
+    .options-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .option {
+        background-color: white;
+        border: 2px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 16px;
+        color: #4b4b4b;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: bold;
+    }
+    .option:hover {
+        background-color: #f0f0f0;
+        border-color: #cecece;
+    }
+    .option.selected {
+        background-color: #ddf4ff;
+        border-color: #1cb0f6;
+        color: #1cb0f6;
+    }
+    .option.correct {
+        background-color: #d7ffb8;
+        border-color: #58cc02;
+        color: #58cc02;
+    }
+    .option.wrong {
+        background-color: #ffdfe0;
+        border-color: #ff4b4b;
+        color: #ff4b4b;
+    }
+    #next-btn {
+        background-color: #58cc02;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        width: 100%;
+        margin-top: 24px;
+        cursor: pointer;
+        display: none;
+        box-shadow: 0 4px 0 #58a700;
+    }
+    #next-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 0 0 #58a700;
+    }
+    #result-screen {
+        display: none;
+    }
+    .score-text {
+        font-size: 28px;
+        font-weight: bold;
+        color: #58cc02;
+        margin: 20px 0;
+    }
+    .restart-btn {
+        background-color: #1cb0f6;
+        box-shadow: 0 4px 0 #1899d6;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        width: 100%;
+        cursor: pointer;
+    }
+    .restart-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 0 0 #1899d6;
+    }
+</style>
+</head>
+<body>
+
+<div id="app">
+    <div id="quiz-screen">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <h2 id="question-text">Question</h2>
+        <div class="options-container" id="options"></div>
+        <button id="next-btn">CHECK</button>
+    </div>
+
+    <div id="result-screen">
+        <h2>Quiz Complete!</h2>
+        <div class="score-text">Total Score: <span id="final-score">0</span> / 100</div>
+        <button class="restart-btn" onclick="location.reload()">PLAY AGAIN</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "Who wrote the play 'Romeo and Juliet'?",
+            options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+            correct: 1
+        },
+        {
+            question: "What is the capital city of Australia?",
+            options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+            correct: 2
+        },
+        {
+            question: "Which planet is known as the Red Planet in our solar system?",
+            options: ["Venus", "Mars", "Jupiter", "Saturn"],
+            correct: 1
+        },
+        {
+            question: "Who painted the famous artwork 'Mona Lisa'?",
+            options: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"],
+            correct: 2
+        },
+        {
+            question: "What is the largest ocean on Earth?",
+            options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+            correct: 3
+        },
+        {
+            question: "Which of these cities is not in the United States?",
+            options: ["Texas", "California", "Toronto", "Florida"],
+            correct: 2
+        },
+        {
+            question: "What is the traditional Scottish musical instrument?",
+            options: ["Bagpipes", "Guitar", "Violin", "Flute"],
+            correct: 0
+        },
+        {
+            question: "Who is the author of the 'Harry Potter' series?",
+            options: ["J.R.R. Tolkien", "J.K. Rowling", "C.S. Lewis", "Suzanne Collins"],
+            correct: 1
+        },
+        {
+            question: "Which famous river flows through London?",
+            options: ["Seine", "Thames", "Nile", "Amazon"],
+            correct: 1
+        },
+        {
+            question: "What is the national animal of Australia?",
+            options: ["Kangaroo", "Koala", "Emu", "Dingo"],
+            correct: 0
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedOption = null;
+
+    const questionEl = document.getElementById("question-text");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const progressEl = document.getElementById("progress");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        selectedOption = null;
+        nextBtn.style.display = "none";
+        nextBtn.innerText = "CHECK";
+        nextBtn.style.backgroundColor = "#58cc02";
+        nextBtn.style.boxShadow = "0 4px 0 #58a700";
+        
+        const currentData = quizData[currentQuestion];
+        questionEl.innerText = currentData.question;
+        optionsEl.innerHTML = "";
+
+        progressEl.style.width = ((currentQuestion) / quizData.length) * 100 + "%";
+
+        currentData.options.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.innerText = opt;
+            btn.onclick = () => selectOption(btn, index);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function selectOption(btn, index) {
+        if (nextBtn.innerText === "NEXT") return;
+        
+        const allOptions = document.querySelectorAll(".option");
+        allOptions.forEach(opt => opt.classList.remove("selected"));
+        
+        btn.classList.add("selected");
+        selectedOption = index;
+        
+        nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = () => {
+        if (nextBtn.innerText === "CHECK") {
+            checkAnswer();
+        } else {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+    };
+
+    function checkAnswer() {
+        const correctIndex = quizData[currentQuestion].correct;
+        const allOptions = document.querySelectorAll(".option");
+
+        if (selectedOption === correctIndex) {
+            allOptions[selectedOption].classList.add("correct");
+            allOptions[selectedOption].classList.remove("selected");
+            score++;
+        } else {
+            allOptions[selectedOption].classList.add("wrong");
+            allOptions[selectedOption].classList.remove("selected");
+            allOptions[correctIndex].classList.add("correct");
+            
+            nextBtn.style.backgroundColor = "#ff4b4b";
+            nextBtn.style.boxShadow = "0 4px 0 #ea2b2b";
+        }
+
+        nextBtn.innerText = "NEXT";
+        progressEl.style.width = ((currentQuestion + 1) / quizData.length) * 100 + "%";
+    }
+
+    function showResults() {
+        quizScreen.style.display = "none";
+        resultScreen.style.display = "block";
+        finalScoreEl.innerText = score * 10;
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>
