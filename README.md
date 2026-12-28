@@ -4,6 +4,8 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 
+**[Live Demo (GitHub Pages)](https://b198-thedev.github.io/culture-quiz-web/)**
+
 An interactive, browser-based 10-question general culture quiz featuring instant answer validation, visual progress tracking, and a dedicated results screen.
 
 ---
@@ -27,4 +29,4 @@ An interactive, browser-based 10-question general culture quiz featuring instant
 
 ## Running Locally
 
-Open `Index.html` directly in any modern browser — no build step or server required.
+Open `index.html` directly in any modern browser — no build step or server required.
