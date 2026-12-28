@@ -1,1 +1,30 @@
-English Culture Quiz 🌍 This project is an interactive, browser-based quiz application designed to test general knowledge with a clean and user-friendly interface.  🚀 FeaturesInteractive UI: Features a modern, responsive, and intuitive design.  Progress Bar: Includes a visual progress bar that tracks the user's current position within the quiz.  Instant Feedback: Provides immediate visual feedback (correct/wrong) for every answer selected.  Scoring System: Displays the total score on a dedicated results screen upon completion of the quiz.  🛠 Technologies UsedHTML5: Used for the structural skeleton of the application.  CSS3: Used for styling, responsive layout, and interactive animations.  JavaScript: Used for the quiz logic, question management, and score calculation.  💡 How It WorksWhen you open the application in a web browser, the questions load automatically.  For each question, you are presented with four options to choose from.  Click the "CHECK" button to submit your answer and see if it was correct.  Once the quiz is finished, you can view your final score and restart the game using the "PLAY AGAIN" button.  
+# Culture Quiz Web
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat-square&logo=javascript&logoColor=black)
+
+An interactive, browser-based 10-question general culture quiz featuring instant answer validation, visual progress tracking, and a dedicated results screen.
+
+---
+
+## Features
+
+- **Responsive Interactive UI:** Clean card-based layout designed for fast play across desktop and mobile screens.
+- **Progress Indicator:** Tracks current position across all 10 questions.
+- **Instant Feedback:** Highlights correct and incorrect selections immediately upon submission.
+- **Score Summary & Replay:** Displays final score at the end of the session with a one-click **Play Again** reset.
+
+---
+
+## Tech Stack
+
+- **HTML5** — semantic document structure
+- **CSS3** — responsive layout, transitions, and visual feedback states
+- **JavaScript (Vanilla)** — question engine, progress updates, and score calculation
+
+---
+
+## Running Locally
+
+Open `Index.html` directly in any modern browser — no build step or server required.
